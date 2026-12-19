@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pink Envelope Letter</title>
+<meta name="claude:search" content="An interactive love letter page with a pink envelope that opens when clicked. Pink background with floating pink and red hearts and pink flowers. Tapping it reveals a read-only love letter on lined pink paper decorated with flowers and hearts. Resembles a digital greeting card or love letter.">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;700&family=Dancing+Script:wght@500;700&family=Pacifico&family=Quicksand:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--p1:#ffe4ef;--p2:#ffc2d9;--p3:#ff9ec3;--p4:#f06fa4;--red:#e0245e;--ink:#7a1f48}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{font-family:Quicksand,system-ui,sans-serif;color:var(--ink);background:radial-gradient(circle at 20% 10%,#fff0f6 0,transparent 45%),radial-gradient(circle at 85% 90%,#ffb3d1 0,transparent 50%),linear-gradient(160deg,#ffd6e7,#ff9ec3);background-attachment:fixed;overflow-x:hidden}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+#deco{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+#deco svg{position:absolute;bottom:-60px;animation:rise linear infinite;opacity:.85}
+@keyframes rise{0%{transform:translateY(0) rotate(0)}100%{transform:translateY(-115vh) rotate(360deg)}}
+</style>
+<div id="deco" aria-hidden="true"></div>
+
+<style>
+main{position:relative;z-index:1;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px 14px 40px;gap:18px}
+h1{font-family:Pacifico,cursive;font-weight:400;font-size:clamp(26px,7vw,42px);margin:0;color:#fff;text-shadow:0 2px 0 var(--p4),0 4px 12px rgba(224,36,94,.35);text-align:center}
+.hint{margin:0;font-size:15px;color:#fff;text-shadow:0 1px 4px rgba(160,30,80,.5);text-align:center;animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.06)}}
+</style>
+<main>
+  <h1>A letter for you 💌</h1>
+  <p class="hint" id="hint">tap the envelope to open it</p>
+
+  <style>
+  #env{--w:min(86vw,340px);position:relative;width:var(--w);height:calc(var(--w)*.68);cursor:pointer;border:0;background:none;padding:0;filter:drop-shadow(0 14px 18px rgba(176,32,90,.35));transition:transform .4s,opacity .4s;-webkit-tap-highlight-color:transparent}
+  #env:hover{transform:translateY(-4px) rotate(-1deg)}
+  #env .part{position:absolute;inset:0}
+  .back{background:#f78fb8;border-radius:10px}
+  .peek{position:absolute;left:7%;width:86%;top:8%;height:80%;background:#fff;border-radius:6px;z-index:2;transition:transform .8s ease .55s;box-shadow:inset 0 0 0 1px #ffd1e2;
+    background-image:repeating-linear-gradient(transparent 0 17px,#ffd9e8 17px 18px)}
+  .pk-l{background:#f9a8c8;clip-path:polygon(0 0,52% 52%,0 100%);z-index:3;border-radius:10px 0 0 10px}
+  .pk-r{background:#f9a8c8;clip-path:polygon(100% 0,48% 52%,100% 100%);z-index:3;border-radius:0 10px 10px 0}
+  .pk-b{background:#ff7fb0;clip-path:polygon(0 100%,50% 44%,100% 100%);z-index:3;border-radius:0 0 10px 10px}
+  .flap{position:absolute;left:0;top:0;width:100%;height:56%;background:#ff6fa6;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .7s ease,background .7s;z-index:5;border-radius:10px 10px 0 0}
+  .seal{position:absolute;left:50%;top:36%;width:15%;transform:translate(-50%,-50%);z-index:6;transition:opacity .3s;filter:drop-shadow(0 2px 3px rgba(120,0,40,.4))}
+  .flowerc{position:absolute;width:15%;z-index:4;pointer-events:none}
+  #env.open .flap{transform:rotateX(180deg);z-index:1;background:#ff8fb8}
+  #env.open .seal{opacity:0}
+  #env.open .peek{transform:translateY(-38%)}
+  #env.gone{opacity:0;transform:scale(.7);pointer-events:none;position:absolute}
+  </style>
+  <button id="env" aria-label="Open the letter">
+    <div class="part back"></div>
+    <div class="peek"></div>
+    <div class="part pk-l"></div><div class="part pk-r"></div><div class="part pk-b"></div>
+    <svg class="flowerc" style="left:4%;bottom:7%" viewBox="0 0 40 40"><use href="#fl-pink"/></svg>
+    <svg class="flowerc" style="right:4%;bottom:7%;width:12%" viewBox="0 0 40 40"><use href="#fl-light"/></svg>
+    <div class="flap"></div>
+    <svg class="seal" viewBox="0 0 32 30"><use href="#heart-red"/></svg>
+  </button>
+
+  <style>
+  #paperWrap{display:none;width:min(94vw,560px);flex-direction:column;gap:12px}
+  #paperWrap.show{display:flex;animation:pop .7s cubic-bezier(.2,1.3,.4,1)}
+  @keyframes pop{0%{opacity:0;transform:translateY(80px) scale(.6)}100%{opacity:1;transform:none}}
+  .bar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:center;background:rgba(255,255,255,.75);backdrop-filter:blur(6px);padding:8px;border-radius:16px;box-shadow:0 4px 14px rgba(176,32,90,.2)}
+  .bar button,.bar select{font:inherit;font-size:14px;border:1.5px solid var(--p3);background:#fff;color:var(--ink);border-radius:10px;padding:5px 9px;cursor:pointer;min-height:34px}
+  .bar button:active{background:var(--p2)}
+  .bar .sw{width:26px;height:26px;min-height:0;padding:0;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1.5px var(--p3)}
+  .bar .lbl{font-size:12px;opacity:.8}
+  .sep{width:1px;height:24px;background:var(--p3);opacity:.5}
+  #paper{position:relative;background:#fffafc;border-radius:14px;padding:46px 30px 66px;box-shadow:0 18px 40px rgba(176,32,90,.35);min-height:340px;overflow:hidden;
+    background-image:repeating-linear-gradient(transparent 0 33px,rgba(255,150,190,.28) 33px 34px);background-position:0 18px;transition:background-color .3s}
+  #paper::before{content:"";position:absolute;inset:8px;border:2px dashed var(--p3);border-radius:10px;pointer-events:none}
+  #paper .corner{position:absolute;width:54px;pointer-events:none}
+  #title{font-family:"Dancing Script",cursive;font-size:34px;font-weight:700;text-align:center;margin:0 0 12px;outline:none;color:var(--red)}
+  #body{font-family:Caveat,cursive;font-size:24px;line-height:34px;outline:none;min-height:220px;color:var(--ink);white-space:pre-wrap;position:relative}
+  #paper[contenteditable]:focus,#title:focus,#body:focus{outline:none}
+  .editing #title,.editing #body{background:rgba(255,255,255,.55);border-radius:8px;box-shadow:0 0 0 2px rgba(240,111,164,.45)}
+  .foot{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+  .foot button{font:inherit;border:0;border-radius:999px;padding:10px 18px;background:var(--red);color:#fff;cursor:pointer;box-shadow:0 4px 10px rgba(224,36,94,.4)}
+  .foot button.alt{background:#fff;color:var(--red)}
+  </style>
+  <section id="paperWrap">
+    <div class="bar" id="bar" role="toolbar" aria-label="Edit the letter" style="display:none">
+      <select id="font" aria-label="Font">
+        <option value="Caveat">Caveat</option>
+        <option value="Dancing Script">Dancing Script</option>
+        <option value="Pacifico">Pacifico</option>
+        <option value="Quicksand">Quicksand</option>
+      </select>
+      <button id="smaller" aria-label="Smaller text">A−</button>
+      <button id="bigger" aria-label="Bigger text">A+</button>
+      <button id="bold"><b>B</b></button>
+      <button id="left" aria-label="Align left">⬅</button>
+      <button id="center" aria-label="Center">↔</button>
+      <span class="sep"></span>
+      <span class="lbl">text</span>
+      <span id="inks"></span>
+      <span class="sep"></span>
+      <span class="lbl">paper</span>
+      <span id="papers"></span>
+      <span class="sep"></span>
+      <button id="addHeart">💖</button>
+      <button id="addRed">❤️</button>
+      <button id="addFlower">🌸</button>
+    </div>
+
+    <div id="paper">
+      <svg class="corner" style="left:10px;top:10px" viewBox="0 0 40 40"><use href="#fl-pink"/></svg>
+      <svg class="corner" style="right:10px;top:10px;width:40px" viewBox="0 0 40 40"><use href="#fl-light"/></svg>
+      <svg class="corner" style="right:10px;bottom:10px" viewBox="0 0 40 40"><use href="#fl-pink"/></svg>
+      <svg class="corner" style="left:10px;bottom:10px;width:40px" viewBox="0 0 32 30"><use href="#heart-red"/></svg>
+      <h2 id="title">ello skyy</h2>
+      <div id="body">Happy 3 months to us my beb, my antukin, my 11:11, my kulot, and of course my cutest prettiest crush HAHAHAHHA, im amazed on how we managed to come from barely talking into spamming each others inbox, calling almost everyday, “im saying almost cuz of friday HAHAHAH.” im glad that we both went into the competition on feu without it you wouldn’t meet someone like me eme HAHHAHA
+
+I honestly never expected that someone I barely knew would become someone I look forward to talking to every single day. From our random conversations to our endless calls, even the simplest things somehow become special when they’re with you. I appreciate how you make ordinary days feel a little less ordinary. Nuggets ba
+
+Grazie mille sa pagiging clingy sa chat ket sa irl mahiyain. Merci for times that’s supposed to be private but you were showing to me “the chats, the corni stuffs HAHAHHA” Danke for being someone who is very approachable. Gracias for the calls ket nakakatulog us. Takk for having a soft heart for me even when i ragebait you alot. - .... .- -. -.- / -.-- --- ..- for the days and nights that you spend calling, texting with me.
+
+I also want you to know that I appreciate you for being you. You don’t have to do anything extraordinary just to make me happy. Even your little updates, random stories, corni jokes, and those moments when you get all shy in person are already enough to make my day. I hope you never feel like you have to change yourself just to be loved or appreciated by me. Day by day all I want to is to learn more about you beb
+
+I know that we’re not always going to have perfect days, and there might be times when we misunderstand each other, but I hope we continue to choose to understand one another. I want us to keep growing together, syemre ano pa making more memories, and collecting more inside jokes that probably won’t make sense to anyone else HAHAHAHA. We should also acknowledge our moment of science HAHAHAHA.
+
+Here’s to more months of kulitans, lambingan👀, calls, random conversations, and hopefully more competitions where we can meet each other. Pero mukhang indi mangyayari HAHAHHAA. I hope we get to experience more of us together and make even more memories that we’ll look back on someday.</div>
+    </div>
+
+    <div class="foot">
+      <button id="toggleEdit" class="alt" style="display:none">Done editing ✓</button>
+      <button id="reset" class="alt" style="display:none">Reset letter</button>
+      <button id="close">Close envelope 💌</button>
+    </div>
+  </section>
+</main>
+
+<!-- shared drawings -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <g id="heart-red"><path d="M16 29C6 21 1 15.5 1 9.5 1 5 4.5 2 8.5 2 11.5 2 14.5 3.8 16 6.5 17.500 3.800 20.500 2 23.500 2 27.500 2 31 5 31 9.5 31 15.500 26 21 16 29Z" fill="#e0245e"/><path d="M8 7c-2 .5-3.500 2.500-3.200 4.800" stroke="#fff" stroke-opacity=".6" stroke-width="2" fill="none" stroke-linecap="round"/></g>
+    <g id="heart-pink"><path d="M16 29C6 21 1 15.5 1 9.5 1 5 4.5 2 8.5 2 11.5 2 14.5 3.8 16 6.5 17.500 3.800 20.500 2 23.500 2 27.500 2 31 5 31 9.5 31 15.500 26 21 16 29Z" fill="#ff8fbc"/><path d="M8 7c-2 .5-3.500 2.500-3.200 4.800" stroke="#fff" stroke-opacity=".7" stroke-width="2" fill="none" stroke-linecap="round"/></g>
+    <g id="fl-pink">
+      <g fill="#ff7fb0"><ellipse cx="20" cy="9" rx="6" ry="9"/><ellipse cx="20" cy="9" rx="6" ry="9" transform="rotate(72 20 20)"/><ellipse cx="20" cy="9" rx="6" ry="9" transform="rotate(144 20 20)"/><ellipse cx="20" cy="9" rx="6" ry="9" transform="rotate(216 20 20)"/><ellipse cx="20" cy="9" rx="6" ry="9" transform="rotate(288 20 20)"/></g>
+      <circle cx="20" cy="20" r="5" fill="#ffd54f"/><circle cx="20" cy="20" r="2" fill="#f5a623"/>
+    </g>
+    <g id="fl-light">
+      <g fill="#ffc2d9" stroke="#ff9ec3" stroke-width=".8"><ellipse cx="20" cy="9" rx="6" ry="9"/><ellipse cx="20" cy="9" rx="6" ry="9" transform="rotate(72 20 20)"/><ellipse cx="20" cy="9" rx="6" ry="9" transform="rotate(144 20 20)"/><ellipse cx="20" cy="9" rx="6" ry="9" transform="rotate(216 20 20)"/><ellipse cx="20" cy="9" rx="6" ry="9" transform="rotate(288 20 20)"/></g>
+      <circle cx="20" cy="20" r="5" fill="#fff3a8"/><circle cx="20" cy="20" r="2" fill="#f5b942"/>
+    </g>
+  </defs>
+</svg>
+
+<script>
+(function(){
+  var $=function(i){return document.getElementById(i)};
+  var KEY="pinkLetterV1";
+
+  /* floating hearts and flowers */
+  var deco=$("deco"),ids=[["heart-pink","0 0 32 30"],["heart-red","0 0 32 30"],["fl-pink","0 0 40 40"],["fl-light","0 0 40 40"],["heart-red","0 0 32 30"],["heart-pink","0 0 32 30"]];
+  for(var i=0;i<26;i++){
+    var d=ids[i%ids.length],s=18+Math.random()*34;
+    var el=document.createElementNS("http://www.w3.org/2000/svg","svg");
+    el.setAttribute("viewBox",d[1]);
+    el.setAttribute("width",s);el.setAttribute("height",s);
+    el.style.left=(Math.random()*96)+"%";
+    el.style.animationDuration=(14+Math.random()*16)+"s";
+    el.style.animationDelay=(-Math.random()*26)+"s";
+    el.style.opacity=.55+Math.random()*.4;
+    el.innerHTML='<use href="#'+d[0]+'"/>';
+    deco.appendChild(el);
+  }
+
+  /* open / close */
+  var env=$("env"),wrap=$("paperWrap"),hint=$("hint");
+  env.addEventListener("click",function(){
+    if(env.classList.contains("open"))return;
+    env.classList.add("open");hint.style.display="none";
+    setTimeout(function(){
+      env.classList.add("gone");
+      setTimeout(function(){env.style.display="none";wrap.classList.add("show");},350);
+    },1500);
+  });
+  $("close").addEventListener("click",function(){
+    wrap.classList.remove("show");
+    env.style.display="";
+    void env.offsetWidth;
+    env.classList.remove("gone");
+    setTimeout(function(){env.classList.remove("open");hint.style.display="";},60);
+  });
+
+  /* editing tools */
+  var title=$("title"),body=$("body"),paper=$("paper"),target=body;
+  [title,body].forEach(function(e){e.addEventListener("focus",function(){target=e});e.addEventListener("input",save)});
+  function fs(delta){
+    var cur=parseFloat(getComputedStyle(target).fontSize);
+    var n=Math.max(14,Math.min(60,cur+delta));
+    target.style.fontSize=n+"px";
+    if(target===body)body.style.lineHeight=Math.round(n*1.42)+"px";
+    save();
+  }
+  $("font").addEventListener("change",function(e){target.style.fontFamily='"'+e.target.value+'",cursive,sans-serif';save()});
+  $("smaller").addEventListener("click",function(){fs(-2)});
+  $("bigger").addEventListener("click",function(){fs(2)});
+  $("bold").addEventListener("click",function(){document.execCommand("bold");save()});
+  $("left").addEventListener("click",function(){target.style.textAlign="left";save()});
+  $("center").addEventListener("click",function(){target.style.textAlign="center";save()});
+  // keep the selection when pressing toolbar buttons
+  $("bar").addEventListener("mousedown",function(e){if(e.target.tagName!=="SELECT")e.preventDefault()});
+
+  var inkColors=["#7a1f48","#e0245e","#ff4d94","#b5179e","#ffffff","#3a1a2a"];
+  inkColors.forEach(function(c){
+    var b=document.createElement("button");b.className="sw";b.style.background=c;b.setAttribute("aria-label","Text color "+c);
+    b.addEventListener("click",function(){
+      var sel=getSelection();
+      if(sel&&!sel.isCollapsed&&paper.contains(sel.anchorNode)){document.execCommand("foreColor",false,c)}
+      else{target.style.color=c}
+      save();
+    });
+    $("inks").appendChild(b);
+  });
+  var paperColors=["#fffafc","#ffe4ef","#ffc2d9","#ffd9e8","#fff3e6","#ffffff"];
+  paperColors.forEach(function(c){
+    var b=document.createElement("button");b.className="sw";b.style.background=c;b.setAttribute("aria-label","Paper color "+c);
+    b.addEventListener("click",function(){paper.style.backgroundColor=c;save()});
+    $("papers").appendChild(b);
+  });
+
+  function insert(txt){
+    target.focus();
+    document.execCommand("insertText",false,txt);
+    save();
+  }
+  $("addHeart").addEventListener("click",function(){insert("💖")});
+  $("addRed").addEventListener("click",function(){insert("❤️")});
+  $("addFlower").addEventListener("click",function(){insert("🌸")});
+
+  $("toggleEdit").addEventListener("click",function(){
+    var on=paper.classList.toggle("editing");
+    title.contentEditable=on;body.contentEditable=on;
+    $("toggleEdit").textContent=on?"Done editing ✓":"Edit letter ✏️";
+    $("bar").style.display=on?"":"none";
+  });
+
+  /* save (just this browser) */
+  var defaults={t:title.innerHTML,b:body.innerHTML,ts:"",bs:"",pc:""};
+  function save(){
+    try{localStorage.setItem(KEY,JSON.stringify({t:title.innerHTML,b:body.innerHTML,ts:title.getAttribute("style")||"",bs:body.getAttribute("style")||"",pc:paper.style.backgroundColor}))}catch(e){}
+  }
+  try{
+    var s=null;
+    if(s){title.innerHTML=s.t;body.innerHTML=s.b;
+      if(s.ts)title.setAttribute("style",s.ts);if(s.bs)body.setAttribute("style",s.bs);
+      if(s.pc)paper.style.backgroundColor=s.pc;}
+  }catch(e){}
+  $("reset").addEventListener("click",function(){
+    title.innerHTML=defaults.t;body.innerHTML=defaults.b;
+    title.removeAttribute("style");body.removeAttribute("style");paper.style.backgroundColor="";
+    try{localStorage.removeItem(KEY)}catch(e){}
+  });
+})();
+</script>
+</body>
+</html>
